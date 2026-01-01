@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Appointments</h2>
+<table class="table table-bordered mt-3">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Patient</th>
+      <th>Doctor</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in appts %}
+    <tr>
+      <td>{{a.appointment_id}}</td>
+      <td>{{a.date}}</td>
+      <td>{{a.time}}</td>
+      <td>{{a.patient_name}}</td>
+      <td>{{a.doctor_name}}</td>
+      <td>{{a.status}}</td>
+      <td>
+        <form method="POST" action="/admin/appointments/{{a.appointment_id}}/cancel" style="display:inline">
+          <button class="btn btn-sm btn-danger" onclick="return confirm('Cancel this appointment?')">Cancel</button>
+        </form>
+        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#reassignModal{{ a.appointment_id }}">
+          Reassign
+        </button>
+        <div class="modal fade" id="reassignModal{{a.appointment_id}}" tabindex="-1">
+          <div class="modal-dialog">
+            <form method="POST" action="/admin/appointments/{{a.appointment_id}}/reassign">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">Reassign Appointment #{{a.appointment_id}}</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="mb-3">
+                    <label>Select Doctor</label>
+                    <select name="doctor_id" class="form-select" required>
+                      {% for d in doctors %}
+                      <option value="{{d.doctor_id}}">{{d.full_name}}—{{ d.specialization}}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <p class="small">Reassign only if the selected doctor has the same slot free.</p>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+                  <button class="btn btn-primary" type="submit">Reassign</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

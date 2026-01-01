@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Find Doctors</h2>
+<table class="table table-striped mt-4">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>View</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{d.full_name}}</td>
+            <td>{{d.specialization}}</td>
+            <td>{{d.email}}</td>
+            <td>{{d.dept_name}}</td>
+            <td>
+                <a href="/patient/doctors/{{d.doctor_id}}" class="btn btn-sm btn-primary">
+                    View Profile
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

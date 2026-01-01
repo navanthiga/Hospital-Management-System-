@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reschedule Appointment</h2>
+<p><strong>Doctor:</strong> {{appointment.doctor.full_name}}</p>
+<hr>
+<h4>Select a new slot</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in slots %}
+        <tr>
+            <td>{{s.date}}</td>
+            <td>{{s.time}}</td>
+            <td>
+                <form method="POST" action="/patient/appointments/{{appointment.appointment_id}}/reschedule">
+                    <input type="hidden" name="date" value="{{s.date}}">
+                    <input type="hidden" name="time" value="{{s.time}}">
+                    <button class="btn btn-primary btn-sm">Choose</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

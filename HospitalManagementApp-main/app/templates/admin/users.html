@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Users</h2>
+<form class="mb-3" method="GET" action="/admin/users">
+  <div class="input-group" style="max-width:600px">
+    <input class="form-control" name="q" value="{{q}}" placeholder="Search by email...">
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+  </div>
+</form>
+<table class="table table-bordered">
+  <thead>
+    <tr><th>Email</th><th>Role</th><th>Created</th><th>Blacklisted</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{u.email}}</td>
+      <td>{{u.role}}</td>
+      <td>{{u.created_at}}</td>
+      <td>{%if u.blacklisted%}<span class="text-danger">Yes{% else %}No{% endif %}</td>
+      <td>
+        <form method="POST" action="/admin/users/{{ u.id }}/blacklist" style="display:inline">
+          <button class="btn btn-sm {% if u.blacklisted %}btn-success{% else %}btn-danger{% endif %}">
+            {% if u.blacklisted %}Un-blacklist{% else %}Blacklist{% endif %}
+          </button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root{
+            --primary-green: #198754; 
+            --soft-green: #ecfbef;
+        }
+        body{
+            background-color: var(--soft-green);
+            color: #0b3b23;
+        }
+        .navbar-brand{
+            color: var(--primary-green) !important;
+            font-weight:600;
+            letter-spacing:0.3px;
+        }
+        .site-top{
+            background-color:#fff;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+            border-bottom: 1px solid rgba(25,135,84,0.06);
+        }
+        .card-accent{
+            border:1px solid rgba(25,135,84,0.15);
+            background:#fff;
+        }
+        .card-accent .title {
+            color:var(--primary-green);
+            font-weight:600;
+        }
+        .back-btn{
+            min-width:88px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg site-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">Stay Healthy</a>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-success btn-sm" href="/auth/login">Login</a>
+            <a class="btn btn-success btn-sm text-white" href="/auth/register">Register</a>
+        </div>
+    </div>
+</nav>
+<div class="container mt-3">
+    <button type="button" class="btn btn-outline-success back-btn" onclick="(function(){ if(window.history.length>1){ window.history.back(); } else { window.location.href='/'; } })()">&larr; Back</button>
+</div>
+<div class="container mt-4">
+    {% with messages=get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{category}}">{{message}}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

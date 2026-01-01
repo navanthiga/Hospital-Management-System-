@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Appointments</h2>
+<hr>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Doctor</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in appointments %}
+        <tr>
+            <td>{{a.date}}</td>
+            <td>{{a.time}}</td>
+            <td>{{a.doctor.full_name}}</td>
+            <td>{{a.status}}</td>
+            <td>
+                {% if a.status=="Booked" %}
+                <form action="/patient/appointments/{{a.appointment_id}}/cancel" method="POST">
+                    <button class="btn btn-danger btn-sm">Cancel</button>
+                </form>
+                <a href="/patient/appointments/{{a.appointment_id}}/reschedule" 
+                 class="btn btn-warning btn-sm mt-1">Reschedule</a>
+                {% else %}
+                <span class="text-muted">No action</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

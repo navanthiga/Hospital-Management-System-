@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Medical History</h2>
+{% if history %}
+<table class="table table-bordered mt-4">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Doctor</th>
+            <th>Diagnosis</th>
+            <th>Prescription</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in history %}
+        <tr>
+            <td>{{a.date}} {{a.time}}</td>
+            <td>{{a.doctor.full_name}}</td>
+            <td>{{a.treatment.diagnosis if a.treatment else "No diagnosis"}}</td>
+            <td>{{a.treatment.prescription if a.treatment else "—"}}</td>
+            <td>{{a.treatment.notes if a.treatment else "—"}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted mt-3">You have no completed treatments yet.</p>
+{% endif %}
+{% endblock %}

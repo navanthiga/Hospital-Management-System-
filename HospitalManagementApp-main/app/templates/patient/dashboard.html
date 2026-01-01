@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mt-4">
+    <h2 class="mb-1 title">Welcome, {{patient.full_name}}</h2>
+    <p class="text-muted">This is your patient dashboard.</p>
+</div>
+<div class="row mt-4 g-3">
+    <div class="col-md-4">
+        <div class="card card-accent p-3 h-100">
+            <div class="card-body">
+                <div class="title">Find Doctors</div>
+                <p class="mt-2 text-muted small">Search and view doctor profiles</p>
+                <a href="/patient/doctors" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-accent p-3 h-100">
+            <div class="card-body">
+                <div class="title">Medical History</div>
+                <p class="mt-2 text-muted small">View your past records</p>
+                <a href="/patient/history" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-accent p-3 h-100">
+            <div class="card-body">
+                <div class="title">My Appointments</div>
+                <p class="mt-2 text-muted small">See upcoming and past bookings</p>
+                <a href="/patient/appointments" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

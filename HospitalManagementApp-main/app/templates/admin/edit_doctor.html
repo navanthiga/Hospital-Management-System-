@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4" style="max-width: 600px;">
+  <h2>Edit Doctor</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input type="text" name="full_name"
+             value="{{doctor.full_name}}"
+             class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="email"
+             value="{{user.email}}"
+             class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Department</label>
+      <select name="department" class="form-select" required>
+        {% for d in departments %}
+        <option value="{{d.department_id}}"
+          {% if d.department_id==doctor.department_id %}selected{% endif %}>
+          {{ d.name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/admin/doctors" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

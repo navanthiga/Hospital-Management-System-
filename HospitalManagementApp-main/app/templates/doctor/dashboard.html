@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mt-4">
+  <h2 class="mb-1 title">Welcome, {{doctor.full_name}}</h2>
+  <p class="text-muted">Specialization: {{doctor.specialization}}</p>
+</div>
+<div class="row mt-4 g-3">
+  <div class="col-md-6">
+    <div class="card card-accent h-100 p-3">
+      <div class="card-body">
+        <div class="title">Today's Appointments</div>
+        <h2 class="mt-2">{{today_count}}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card card-accent h-100 p-3">
+      <div class="card-body">
+        <div class="title">Upcoming Appointments</div>
+        <h2 class="mt-2">{{upcoming}}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mt-4">
+  <a href="/doctor/appointments" class="btn btn-outline-success">View Appointments</a>
+  <a href="/doctor/availability" class="btn btn-outline-success">Set Availability</a>
+</div>
+{% endblock %}

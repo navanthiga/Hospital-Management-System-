@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{doctor.full_name}}</h2>
+<p class="text-muted">{{doctor.specialization}}—{{doctor.dept_name}}</p>
+<p><strong>Email:</strong> {{doctor.email}}</p>
+<p><strong>Phone:</strong> {{doctor.phone or "Not provided"}}</p>
+<p><strong>Bio:</strong> {{doctor.bio or "No bio available."}}</p>
+<hr>
+<h4>Available Slots</h4>
+{% if slots %}
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in slots %}
+        <tr>
+            <td>{{s.date}}</td>
+            <td>{{s.time}}</td>
+            <td>
+                <a href="/patient/book/{{s.availability_id}}" 
+                   class="btn btn-sm btn-success">
+                    Book
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-danger">No availability for this doctor.</p>
+{% endif %}
+<a href="/patient/doctors" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}

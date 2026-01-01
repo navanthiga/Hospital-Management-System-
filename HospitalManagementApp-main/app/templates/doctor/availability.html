@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Availability</h2>
+<hr>
+<h4>Add New Slot</h4>
+<form method="POST">
+    <div class="mb-3">
+        <label>Date</label>
+<input type="date" name="date" class="form-control" min="{{today}}">
+    </div>
+    <div class="mb-3">
+        <label>Time</label>
+        <input type="time" name="time" class="form-control">
+    </div>
+    <button class="btn btn-success">Add Slot</button>
+</form>
+<hr>
+<h4>Upcoming Slots</h4>
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in slots %}
+        <tr>
+            <td>{{s.date}}</td>
+            <td>{{s.time}}</td>
+            <td>
+                {% if s.is_booked %}
+                    <span class="text-danger">Booked</span>
+                {% else %}
+                    <span class="text-success">Available</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

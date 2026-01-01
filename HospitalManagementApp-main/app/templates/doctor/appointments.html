@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Appointments</h2>
+<table class="table table-striped mt-4">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in appointments %}
+        <tr>
+            <td>{{a.patient_name}}</td>
+            <td>{{a.date}}</td>
+            <td>{{a.time}}</td>
+            <td>{{a.status}}</td>
+            <td>
+                <a href="/doctor/appointments/{{a.appointment_id}}" class="btn btn-sm btn-primary">
+                    View
+                </a>
+                {% if a.status=='Booked' %}
+                <a href="/doctor/appointments/{{a.appointment_id}}/complete"
+                    class="btn btn-sm btn-success">Complete</a>
+                <a href="/doctor/appointments/{{a.appointment_id}}/cancel"
+                    class="btn btn-sm btn-danger">Cancel</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

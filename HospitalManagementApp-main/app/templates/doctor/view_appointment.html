@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Appointment Details</h2>
+<p><strong>Patient:</strong> {{appt.patient.full_name}}</p>
+<p><strong>Date:</strong> {{appt.date}}</p>
+<p><strong>Time:</strong> {{appt.time}}</p>
+<p><strong>Status:</strong> {{appt.status}}</p>
+<p><strong>Reason:</strong> {{appt.reason}}</p>
+<hr>
+{% if appt.status == "Booked" %}
+<h4>Add Treatment</h4>
+<form method="POST" action="/doctor/appointments/{{appt.appointment_id}}/complete">
+    <div class="mb-3">
+        <label>Diagnosis</label>
+        <textarea name="diagnosis" class="form-control" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label>Prescription</label>
+        <textarea name="prescription" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label>Notes</label>
+        <textarea name="notes" class="form-control"></textarea>
+    </div>
+    <button class="btn btn-success">Complete Appointment</button>
+</form>
+<form method="POST" action="/doctor/appointments/{{appt.appointment_id}}/cancel" class="mt-3">
+    <button class="btn btn-danger">Cancel Appointment</button>
+</form>
+{% else %}
+<h4>Treatment Details</h4>
+{% if appt.treatment %}
+    <p><strong>Diagnosis:</strong> {{appt.treatment.diagnosis}}</p>
+    <p><strong>Prescription:</strong> {{appt.treatment.prescription}}</p>
+    <p><strong>Notes:</strong> {{appt.treatment.notes}}</p>
+{% else %}
+    <p class="text-muted">No treatment has been added.</p>
+{% endif %}
+{% endif %}
+{% endblock %}
